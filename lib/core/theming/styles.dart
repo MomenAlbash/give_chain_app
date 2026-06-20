@@ -15,6 +15,27 @@ class AppTextStyles {
     fontWeight: FontWeightHepler.regular,
     color: AppColorsManger.gray,
   );
+  static TextStyle font30BlackBold = TextStyle(
+    fontSize: 30.sp,
+    fontWeight: FontWeightHepler.bold,
+    color: Colors.black,
+  );
+  static TextStyle font20BlackBold = TextStyle(
+    fontSize: 20.sp,
+    fontWeight: FontWeightHepler.bold,
+    color: Colors.black,
+  );
+
+  static TextStyle font16GrayRegular = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeightHepler.regular,
+    color: Color(0xFF6B7280),
+  );
+  static TextStyle font16GreenMedium = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeightHepler.medium,
+    color: Color(0xFF006A62),
+  );
   static TextStyle font28GreenBold = TextStyle(
     fontSize: 28.sp,
     fontWeight: FontWeightHepler.bold,
@@ -28,59 +49,14 @@ class AppTextStyles {
   static TextStyle font18BlackMedium = TextStyle(
     fontSize: 18.sp,
     fontWeight: FontWeightHepler.medium,
-    color: Colors.black ,
+    color: Colors.black,
   );
-  static TextStyle font12BlackMedium = TextStyle(
-    fontSize: 12.sp,
+  static TextStyle font18BlackRegular = TextStyle(
+    fontSize: 18.sp,
     fontWeight: FontWeightHepler.medium,
-     color: Colors.black,
-  );
-  static TextStyle font16WhiteSemiBold = TextStyle(
-    fontSize: 16.sp,
-    fontWeight: FontWeightHepler.semiBold,
-    color: Colors.white,
-  );
-  static TextStyle font14BlueSemiBold = TextStyle(
-    fontSize: 14.sp,
-    fontWeight: FontWeightHepler.semiBold,
-    color: AppColorsManger.mainBlue,
+    color: Colors.black,
   );
 
-  static TextStyle font13GrayRegular = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.regular,
-    color: AppColorsManger.gray,
-  );
-  static TextStyle font12GrayMedium = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.medium,
-    color: AppColorsManger.gray,
-  );
-  static TextStyle font12GrayRegular = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.regular,
-    color: AppColorsManger.gray,
-  );
-  static TextStyle font13DarkBlueRegular = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.regular,
-    color: AppColorsManger.darkBlue,
-  );
-  static TextStyle font13BlueRegular = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.regular,
-    color: AppColorsManger.mainBlue,
-  );
-  static TextStyle font12BlueRegular = TextStyle(
-    fontSize: 12.sp,
-    fontWeight: FontWeightHepler.regular,
-    color: AppColorsManger.mainBlue,
-  );
-  static TextStyle font13BlueSemiBold = TextStyle(
-    fontSize: 13.sp,
-    fontWeight: FontWeightHepler.semiBold,
-    color: AppColorsManger.mainBlue,
-  );
   static TextStyle font14LightGrayRegular = TextStyle(
     fontSize: 14.sp,
     fontWeight: FontWeightHepler.regular,
@@ -91,30 +67,9 @@ class AppTextStyles {
     fontWeight: FontWeightHepler.medium,
     color: AppColorsManger.darkBlue,
   );
-  static TextStyle font18DarkBlueBold = TextStyle(
-    fontSize: 18.sp,
+  static TextStyle font36BlackBold = TextStyle(
+    fontSize: 36.sp,
     fontWeight: FontWeightHepler.bold,
-    color: AppColorsManger.darkBlue,
-  );
-  static TextStyle font16DarkBlueBold = TextStyle(
-    fontSize: 16.sp,
-    fontWeight: FontWeightHepler.bold,
-    color: AppColorsManger.darkBlue,
-  );
-  static TextStyle font18DarkBlueSemiBold = TextStyle(
-    fontSize: 18.sp,
-    fontWeight: FontWeightHepler.semiBold,
-    color: AppColorsManger.darkBlue,
-  );
-  static TextStyle font18WhiteMedium = TextStyle(
-    fontSize: 18.sp,
-    fontWeight: FontWeightHepler.medium,
-    color: Colors.white,
-  );
-
-  static TextStyle font16WhiteSimiBold = TextStyle(
-    fontSize: 16.sp,
-    fontWeight: FontWeightHepler.medium,
-    color: Colors.white,
+    color: Colors.black,
   );
 }

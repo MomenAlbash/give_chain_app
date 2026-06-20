@@ -15,35 +15,43 @@ class SplashBodyWidget extends StatefulWidget {
 class _SplashBodyWidgetState extends State<SplashBodyWidget> {
   @override
   void initState() {
-    
+    // Navigate to the welcome screen after a delay of 2 seconds
+    //addit commit
+
     Future.delayed(const Duration(seconds: 2), () {
       GoRouter.of(context).pushReplacement(Routes.welcomeScreen);
     });
+
     // TODO: implement initState
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     return Center(
-      child:Column(
+      child: Column(
         children: [
-
           Container(
-
             height: 128,
             width: 128,
             decoration: BoxDecoration(
+              color: Colors.white,
               shape: BoxShape.circle,
             ),
-            child: Image.asset('assets/images/splash.png'),
+            child: Image.asset(
+              'assets/images/Container.png',
+              color: Colors.green,
+            ),
           ),
-          SizedBox(height: 32.h,),
+          SizedBox(height: 32),
           Text('GiveChain', style: AppTextStyles.font48GreenBold),
-          SizedBox(height: 16.h,),
-          Text('بوابتك للعطاء الموثوق والشفافية التامة', style: AppTextStyles.font14GrayRegular),
+          SizedBox(height: 16),
+          Text(
+            'بوابتك للعطاء الموثوق والشفافية التامة',
+            style: AppTextStyles.font14GrayRegular,
+          ),
         ],
-      )
-      , 
+      ),
     );
   }
 }

@@ -9,11 +9,10 @@ class Api {
   static init() {
     dio = Dio(
       BaseOptions(
-          baseUrl: 'https://givechain.runasp.net/api/',
-          receiveDataWhenStatusError: true,
-          headers: {
-            'Content-Type': 'application/json',
-          }),
+        baseUrl: 'https://givechain.runasp.net/api/mobile/',
+        receiveDataWhenStatusError: true,
+        headers: {'Content-Type': 'application/json'},
+      ),
     );
   }
 
@@ -26,11 +25,10 @@ class Api {
         },
       );
 
-
       log('GET Request: $Url');
       if (token != null) log('Token: $token');
 
-      Response response = await dio.get(Url,options: options);
+      Response response = await dio.get(Url, options: options);
       log('GET Response: ${response.statusCode} - ${response.data}');
       return response.data;
     } on DioException catch (e) {
@@ -43,11 +41,12 @@ class Api {
     }
   }
 
-  Future<Response> post(
-      {required String url,
-      required dynamic body,
-      String? token,
-      bool isFormData = false}) async {
+  Future<Response> post({
+    required String url,
+    required dynamic body,
+    String? token,
+    bool isFormData = false,
+  }) async {
     try {
       return await dio.post(
         url,
@@ -75,9 +74,6 @@ class Api {
       throw Exception(e.message);
     }
   }
-
-
-
 
   Future<Response> put({
     required String url,
@@ -124,10 +120,8 @@ class Api {
       throw Exception(e.toString());
     }
   }
-  Future<Response> delete({
-    required String url,
-    String? token,
-  }) async {
+
+  Future<Response> delete({required String url, String? token}) async {
     try {
       log('delete Request: $url');
       if (token != null) log('Token: $token');
@@ -139,10 +133,7 @@ class Api {
         },
       );
 
-      final response = await dio.delete(
-        url,
-        options: options,
-      );
+      final response = await dio.delete(url, options: options);
 
       log('delete Response: ${response.statusCode} - ${response.data}');
       return response;
@@ -164,5 +155,4 @@ class Api {
       throw Exception(e.toString());
     }
   }
-
 }

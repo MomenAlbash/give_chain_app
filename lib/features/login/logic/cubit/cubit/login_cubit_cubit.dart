@@ -1,4 +1,5 @@
 import 'package:bloc/bloc.dart';
+import 'package:give_chain_app/features/login/data/models/login_response_model.dart';
 import 'package:meta/meta.dart';
 import 'package:give_chain_app/features/login/data/models/login_request_model.dart';
 import 'package:give_chain_app/features/login/data/repo/login_repo.dart';
@@ -10,9 +11,7 @@ class LoginCubit extends Cubit<LoginCubitState> {
 
   LoginCubit(this._loginRepo) : super(LoginCubitInitial());
 
-  Future<void> userLogin({
-    required LoginRequestModel loginRequestBody,
-  }) async {
+  Future<void> userLogin({required LoginRequestModel loginRequestBody}) async {
     emit(LoginCubitLoading());
 
     final result = await _loginRepo.login(loginRequestBody);
@@ -22,13 +21,15 @@ class LoginCubit extends Cubit<LoginCubitState> {
         emit(LoginCubitFailure(failure.errorMessage));
       },
       (loginResponse) {
-        emit(LoginCubitSuccess(loginResponse.message!)); 
+        emit(LoginCubitSuccess(loginResponse));
       },
     );
   }
-    changeVisiblePassword(){
-    isVisible=!isVisible;
+
+  changeVisiblePassword() {
+    isVisible = !isVisible;
     emit(UserPasswordIsVisibleState());
   }
-  bool isVisible=false;
+
+  bool isVisible = false;
 }

@@ -10,8 +10,6 @@ void main() async{
   Bloc.observer=SimpleBlocObserver();
   await CacheHelper.init();
   Api.init();
-
-
   runApp(const GiveChainApp());
 }
 

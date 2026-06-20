@@ -1,13 +1,15 @@
 import 'dart:developer';
 import 'package:give_chain_app/core/helper/network_helper/api.dart';
+import 'package:give_chain_app/features/cases/data/models/cases_list_response_model.dart';
+import 'package:give_chain_app/features/charities/data/models/charities_list_response_model.dart';
 import 'package:give_chain_app/features/login/data/models/login_request_model.dart';
 import 'package:give_chain_app/features/login/data/models/login_response_model.dart';
 import 'package:give_chain_app/features/sign_up/data/models/sign_up_request_model.dart';
 import 'package:give_chain_app/features/sign_up/data/models/sign_up_response_model.dart';
-
+import 'package:give_chain_app/features/profile/data/models/profile_response_model.dart';
+import 'package:give_chain_app/features/campaigns/data/models/campaign_list_response_model.dart';
 
 class ApiService {
-  
   // create userSignUp method
   Future<SignUpResponseModel> userSignUp({
     required SignUpRequestBody signUpRequestBody,
@@ -16,10 +18,7 @@ class ApiService {
 
     log('Sending SignUp request with: $body');
 
-    final response = await Api().post(
-      url: 'auth/signup', 
-      body: body,
-    );
+    final response = await Api().post(url: 'auth/signup', body: body);
 
     log('SignUp response data: ${response.data}');
 
@@ -27,22 +26,75 @@ class ApiService {
     return SignUpResponseModel.fromJson(response.data);
   }
 
-   Future<LoginResponseModel> userLogin({
+  Future<LoginResponseModel> userLogin({
     required LoginRequestModel loginRequestBody,
   }) async {
-    
+    log('in service');
     final body = loginRequestBody.toJson();
 
     log('Sending Login request with: $body');
 
-    final response = await Api().post(
-      url: 'auth/login', 
-      body: body,
-    );
+    final response = await Api().post(url: 'auth/login', body: body);
 
     log('Login response data: ${response.data}');
 
     // تحويل الـ Map القادم من السيرفر إلى الـ Model الخاص بالـ Response
     return LoginResponseModel.fromJson(response.data);
+  }
+
+  Future<ProfileResponseModel> userProfile({String? token}) async {
+    log('Fetching profile with token: $token');
+
+    final responseData = await Api().get(Url: 'profile', token: token);
+
+    log('Profile response data: $responseData');
+
+    return ProfileResponseModel.fromJson(responseData as Map<String, dynamic>);
+  }
+
+  Future<CampaignListResponseModel> getCampaigns() async {
+    const page = 1;
+    const pageSize = 10;
+
+    log('Fetching campaigns page=$page pageSize=$pageSize');
+
+    final responseData = await Api().get(
+      Url: 'campaigns?page=$page&pageSize=$pageSize',
+    );
+    final CampaignListResponseModel campaignListResponseModel =
+        CampaignListResponseModel.fromJson(responseData);
+    log('Campaigns response data: $responseData');
+
+    return campaignListResponseModel;
+  }
+
+  Future<CharitiesListResponseModel> getCharities() async {
+    const page = 1;
+    const pageSize = 10;
+
+    log('Fetching charities page=$page pageSize=$pageSize');
+
+    final responseData = await Api().get(
+      Url: 'charities?page=$page&pageSize=$pageSize',
+    );
+
+    log('Charities response data: $responseData');
+
+    return CharitiesListResponseModel.fromJson(responseData);
+  }
+
+  Future<CasesListResponseModel> getCases() async {
+    const page = 1;
+    const pageSize = 10;
+
+    log('Fetching charities page=$page pageSize=$pageSize');
+
+    final responseData = await Api().get(
+      Url: 'cases?page=$page&pageSize=$pageSize',
+    );
+
+    log('Charities response data: $responseData');
+
+    return CasesListResponseModel.fromJson(responseData);
   }
 }

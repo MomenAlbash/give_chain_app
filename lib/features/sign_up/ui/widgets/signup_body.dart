@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/helper/regex_helper.dart';
 import '../../../../core/widgets/custom_button_widget.dart';
 import '../../../../core/widgets/custom_text_field_widget.dart';
 
@@ -63,7 +64,8 @@ class _SignupBodyState extends State<SignupBody> {
                   const SizedBox(height: 18),
 
                   AppTextFormField(
-                    hintText: 'القسم الكامل',
+                    textField: 'الاسم الكامل',
+                    hintText: 'ادخل هنا...',
                     controller: nameController,
                     validator: (value) {
                       if (value == null || value.isEmpty)
@@ -73,19 +75,21 @@ class _SignupBodyState extends State<SignupBody> {
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
-                    hintText: 'البريد الإلكتروني',
+                    textField: 'البريد الإلكتروني',
+                    hintText: 'ادخل هنا...',
                     controller: emailController,
                     validator: (value) {
                       if (value == null || value.isEmpty)
                         return 'يرجى إدخال البريد الإلكتروني';
-                      if (!RegExp(r'^[^@]+@[^@]+\.[^@]+').hasMatch(value))
+                      if (!RegexHelper.isValidEmail(value))
                         return 'البريد الإلكتروني غير صحيح';
                       return null;
                     },
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
-                    hintText: 'رقم الهاتف',
+                    textField: 'رقم الهاتف',
+                    hintText: 'ادخل هنا...',
                     controller: phoneController,
                     validator: (value) {
                       if (value == null || value.isEmpty)
@@ -95,7 +99,8 @@ class _SignupBodyState extends State<SignupBody> {
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
-                    hintText: 'كلمة المرور',
+                    textField: 'كلمة المرور',
+                    hintText: 'ادخل هنا...',
                     controller: passwordController,
                     isObscureText: !isPasswordVisible,
                     validator: (value) {
@@ -119,7 +124,8 @@ class _SignupBodyState extends State<SignupBody> {
                   ),
                   const SizedBox(height: 12),
                   AppTextFormField(
-                    hintText: 'تأكيد كلمة المرور',
+                    textField: 'تأكيد كلمة المرور',
+                    hintText: 'ادخل هنا...',
                     controller: confirmController,
                     isObscureText: true,
                     validator: (value) {

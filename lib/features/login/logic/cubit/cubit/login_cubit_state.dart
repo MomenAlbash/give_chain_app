@@ -11,7 +11,7 @@ sealed class LoginCubitState {}
 }
  class LoginCubitLoading extends LoginCubitState {}
  class LoginCubitSuccess extends LoginCubitState {
-  final String message;
-  LoginCubitSuccess(this.message);
+  LoginResponseModel loginResponse;
+  LoginCubitSuccess(this.loginResponse);   
 }
 class UserPasswordIsVisibleState extends LoginCubitState{}

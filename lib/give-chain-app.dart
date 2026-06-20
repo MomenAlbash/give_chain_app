@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:give_chain_app/core/router/app_router.dart';
 
 class GiveChainApp extends StatelessWidget {
@@ -6,14 +7,19 @@ class GiveChainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      debugShowCheckedModeBanner: false,
-      title: 'Give Chain App',
-      routerConfig: AppRouter.router,
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-
+    return ScreenUtilInit(
+      designSize: const Size(360, 690), 
+      minTextAdapt: true,
+      splitScreenMode: true,
+      child: MaterialApp.router(
+        debugShowCheckedModeBanner: false,
+        title: 'Give Chain App',
+        routerConfig: AppRouter.router,
+        theme: ThemeData(
+          primarySwatch: Colors.blue,
+      ),
       ),
     );
+
   }
 }
