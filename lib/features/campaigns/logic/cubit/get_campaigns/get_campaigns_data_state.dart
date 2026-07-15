@@ -5,7 +5,6 @@ sealed class GetCampaignsDataState {}
 
 final class GetCampaignsDataInitial extends GetCampaignsDataState {}
 
-
 final class GetCampaignsDataLoading extends GetCampaignsDataState {}
 
 final class GetCampaignsDataSuccess extends GetCampaignsDataState {
@@ -13,6 +12,7 @@ final class GetCampaignsDataSuccess extends GetCampaignsDataState {
 
   GetCampaignsDataSuccess(this.campaignListResponseModel);
 }
+
 final class GetCampaignsDataFailure extends GetCampaignsDataState {
   final String errorMessage;
 

@@ -7,18 +7,15 @@ part 'get_campaigns_data_state.dart';
 
 class GetCampaignsDataCubit extends Cubit<GetCampaignsDataState> {
   GetCampaignsDataCubit(this._campaignRepo) : super(GetCampaignsDataInitial());
+
   final CampaignRepo _campaignRepo;
 
   Future<void> fetchCampaignsData() async {
     emit(GetCampaignsDataLoading());
     final result = await _campaignRepo.getCampaigns();
     result.fold(
-      (failure) {
-        emit(GetCampaignsDataFailure(failure.errorMessage));
-      },
-      (campaignListResponse) {
-        emit(GetCampaignsDataSuccess(campaignListResponse));
-      },
+      (failure) => emit(GetCampaignsDataFailure(failure.errorMessage)),
+      (campaignListResponse) => emit(GetCampaignsDataSuccess(campaignListResponse)),
     );
   }
 }

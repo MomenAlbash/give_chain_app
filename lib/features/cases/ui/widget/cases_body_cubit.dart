@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:give_chain_app/core/router/routes.dart';
 import 'package:give_chain_app/core/widgets/custom_circle_progress_indiacator_widget.dart';
-import 'package:give_chain_app/features/campaigns/logic/cubit/cubit/get_campaigns_data_cubit.dart';
-import 'package:give_chain_app/features/campaigns/ui/widget/campaigns_container_widget.dart';
-import 'package:give_chain_app/features/cases/logic/cubit/cubit/get_cases_data_cubit.dart';
+import 'package:give_chain_app/features/cases/logic/cubit/get_cases_data/get_cases_data_cubit.dart';
 import 'package:give_chain_app/features/cases/ui/widget/cases_container_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class CasesBodyCubit extends StatelessWidget {
   const CasesBodyCubit({super.key});
@@ -26,7 +26,12 @@ class CasesBodyCubit extends StatelessWidget {
             physics: NeverScrollableScrollPhysics(),
             itemCount: cases.length,
             itemBuilder: (context, index) {
-              return CasesContainerWidget(cases: cases[index]);
+              return GestureDetector(
+                onTap: () {
+                  GoRouter.of(context).push(Routes.caseDetailsScreen);
+                },
+                child: CasesContainerWidget(cases: cases[index]),
+              );
             },
           );
         } else if (state is GetCasesDataFailure) {

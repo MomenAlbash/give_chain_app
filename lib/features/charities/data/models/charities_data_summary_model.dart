@@ -1,3 +1,4 @@
+import 'package:give_chain_app/features/charities/data/models/charity_category_model.dart';
 
 class CharitiesDataSummaryModel {
   final String id;
@@ -9,6 +10,7 @@ class CharitiesDataSummaryModel {
   final String city;
   final int status;
   final DateTime date;
+  final List<CharityCategoryModel> categories;
 
   CharitiesDataSummaryModel({
     required this.id,
@@ -20,20 +22,31 @@ class CharitiesDataSummaryModel {
     required this.city,
     required this.status,
     required this.date,
+    this.categories = const [],
   });
 
   factory CharitiesDataSummaryModel.fromJson(Map<String, dynamic> json) {
+    final categoriesJson = json['categories'];
+    final categories = categoriesJson is List
+        ? categoriesJson
+              .whereType<Map<String, dynamic>>()
+              .map(CharityCategoryModel.fromJson)
+              .toList()
+        : <CharityCategoryModel>[];
+
     return CharitiesDataSummaryModel(
-      id: json['id'],
-      name: json['name'],
-      description: json['description'],
-      subDomain: json['subDomain'],
-      logoUrl: json['logoUrl'],
-      country: json['country'],
-      city: json['city'],
-      status: json['status'],
-      date: DateTime.parse(json['date']),
+      id: json['id']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      description: json['description']?.toString() ?? '',
+      subDomain: json['subDomain']?.toString() ?? '',
+      logoUrl: json['logoUrl']?.toString() ?? '',
+      country: json['country']?.toString() ?? '',
+      city: json['city']?.toString() ?? '',
+      status: json['status'] is num ? json['status'].toInt() : 0,
+      date: json['date'] != null && json['date'] != ''
+          ? DateTime.parse(json['date'].toString())
+          : DateTime.now(),
+      categories: categories,
     );
   }
-
 }

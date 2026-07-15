@@ -4,7 +4,8 @@ class CustomButtonWidget extends StatelessWidget {
   const CustomButtonWidget({
     super.key,
     this.borderRadius,
-    this.horizantalPadding,
+    this.icon,
+    this.horizontalPadding,
     required this.textColor,
     this.verticalPadding,
     this.buttonWidth,
@@ -14,7 +15,7 @@ class CustomButtonWidget extends StatelessWidget {
     required this.buttonText,
   });
   final double? borderRadius;
-  final double? horizantalPadding;
+  final double? horizontalPadding;
   final double? verticalPadding;
   final double? buttonWidth;
   final double? buttonHeight;
@@ -22,29 +23,55 @@ class CustomButtonWidget extends StatelessWidget {
   final VoidCallback onPressed;
   final Color? backgroundColor;
   final Color textColor;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      onPressed: onPressed,
-      style: ButtonStyle(
-        shape: WidgetStateProperty.all<RoundedRectangleBorder>(
-          RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(borderRadius ?? 16),
+    return SizedBox(
+      width: buttonWidth,
+      height: buttonHeight,
+      child: TextButton(
+        onPressed: onPressed,
+        style: ButtonStyle(
+          shape: WidgetStateProperty.all<RoundedRectangleBorder>(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(borderRadius ?? 16),
+            ),
           ),
+          padding: WidgetStateProperty.all<EdgeInsets>(
+            EdgeInsets.symmetric(
+              vertical: verticalPadding ?? 14,
+              horizontal: horizontalPadding ?? 16,
+            ),
+          ),
+          backgroundColor: WidgetStateProperty.all(
+            backgroundColor ?? Colors.white,
+          ),
+          // Removed minimumSize to allow SizedBox to control the size
         ),
-        padding: WidgetStateProperty.all<EdgeInsets>(
-          EdgeInsets.symmetric(vertical: verticalPadding ?? 14),
-        ),
-        backgroundColor: WidgetStateProperty.all(
-          backgroundColor ?? Colors.white,
-        ),
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        minimumSize: WidgetStateProperty.all(
-          Size(buttonWidth ?? double.maxFinite, buttonHeight ?? 50),
+        child: Row(
+          mainAxisSize:
+              MainAxisSize.min, // Ensure the inner Row takes minimum space
+          children: [
+            icon != null
+                ? Padding(
+                    padding: const EdgeInsets.only(
+                      right: 8.0,
+                    ), // Changed left to right for spacing between icon and text
+                    child: Icon(icon, color: textColor),
+                  )
+                : const SizedBox.shrink(),
+            Flexible(
+              // Added Flexible to prevent text overflow
+              child: Text(
+                buttonText,
+                style: TextStyle(color: textColor, fontWeight: FontWeight.w900),
+                overflow: TextOverflow.ellipsis, // Added ellipsis for long text
+              ),
+            ),
+          ],
         ),
       ),
-      child: Text(buttonText, style: TextStyle(color: textColor)),
     );
   }
 }

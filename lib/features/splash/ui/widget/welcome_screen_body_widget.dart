@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:give_chain_app/core/router/routes.dart';
 import 'package:give_chain_app/core/theming/styles.dart';
 import 'package:give_chain_app/core/widgets/custom_button_widget.dart';
+import 'package:go_router/go_router.dart';
 
 import 'badge_widget.dart';
 
@@ -70,7 +72,7 @@ class WelcomScreenBodyWidget extends StatelessWidget {
               CustomButtonWidget(
                 buttonText: 'تسجيل الدخول',
                 onPressed: () {
-                  // TODO: navigate to login
+                  GoRouter.of(context).pushReplacement(Routes.loginScreen);
                 },
                 textColor: const Color(0xFF2E7D32),
                 backgroundColor: Colors.white,

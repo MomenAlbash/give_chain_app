@@ -133,6 +133,7 @@ class CampaignsContainerWidget extends StatelessWidget {
                 ),
                 SizedBox(height: 24),
                 CustomButtonWidget(
+                  buttonWidth: double.infinity,
                   textColor: Colors.white,
                   onPressed: () {},
                   backgroundColor: Color(0xFF904D00),

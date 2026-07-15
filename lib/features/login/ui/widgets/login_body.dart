@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:give_chain_app/core/router/routes.dart';
+import 'package:go_router/go_router.dart';
 import 'login_header_section.dart';
 import 'login_input_section.dart';
 import 'login_actions_section.dart';
@@ -48,6 +50,7 @@ class _LoginBodyState extends State<LoginBody> {
         } else if (state is LoginCubitSuccess) {
           final msg = state.loginResponse.message ?? 'تم تسجيل الدخول بنجاح';
           ShowToast(message: msg, state: toastState.success);
+          GoRouter.of(context).pushReplacement(Routes.homeScreen);
         }
       },
       builder: (context, state) {

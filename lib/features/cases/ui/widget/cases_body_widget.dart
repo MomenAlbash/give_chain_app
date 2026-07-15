@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:give_chain_app/core/theming/styles.dart';
 import 'package:give_chain_app/core/widgets/custom_text_field_widget.dart';
+import 'package:give_chain_app/features/cases/logic/cubit/get_cases_data/get_cases_data_cubit.dart';
 import 'package:give_chain_app/features/cases/ui/widget/cases_body_cubit.dart';
 
 class CasesBodyWidget extends StatefulWidget {
@@ -11,6 +13,11 @@ class CasesBodyWidget extends StatefulWidget {
 }
 
 class _CasesBodyWidgetState extends State<CasesBodyWidget> {
+  void initState() {
+    super.initState();
+    context.read<GetCasesDataCubit>().fetchCasesData();
+  }
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
@@ -41,6 +48,5 @@ class _CasesBodyWidgetState extends State<CasesBodyWidget> {
         ),
       ),
     );
-  
   }
 }

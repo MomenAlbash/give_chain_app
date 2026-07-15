@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:give_chain_app/core/router/routes.dart';
 import 'package:give_chain_app/core/widgets/custom_circle_progress_indiacator_widget.dart';
-import 'package:give_chain_app/features/campaigns/logic/cubit/cubit/get_campaigns_data_cubit.dart';
+import 'package:give_chain_app/features/campaigns/logic/cubit/get_campaigns/get_campaigns_data_cubit.dart';
 import 'package:give_chain_app/features/campaigns/ui/widget/campaigns_container_widget.dart';
+import 'package:go_router/go_router.dart';
 
 class CampiagnsBodyCubit extends StatelessWidget {
   const CampiagnsBodyCubit({super.key});
@@ -24,7 +26,14 @@ class CampiagnsBodyCubit extends StatelessWidget {
             physics: NeverScrollableScrollPhysics(),
             itemCount: campaigns.length,
             itemBuilder: (context, index) {
-              return CampaignsContainerWidget(campaign: campaigns[index]);
+              return GestureDetector(
+                onTap: () {
+                  GoRouter.of(
+                    context,
+                  ).push(Routes.campaignDetailsScreen, extra: campaigns[index]);
+                },
+                child: CampaignsContainerWidget(campaign: campaigns[index]),
+              );
             },
           );
         } else if (state is GetCampaignsDataFailure) {

@@ -1,5 +1,6 @@
 import 'dart:developer';
 import 'package:give_chain_app/core/helper/network_helper/api.dart';
+import 'package:give_chain_app/features/cases/data/models/case_response_model.dart';
 import 'package:give_chain_app/features/cases/data/models/cases_list_response_model.dart';
 import 'package:give_chain_app/features/charities/data/models/charities_list_response_model.dart';
 import 'package:give_chain_app/features/login/data/models/login_request_model.dart';
@@ -8,6 +9,9 @@ import 'package:give_chain_app/features/sign_up/data/models/sign_up_request_mode
 import 'package:give_chain_app/features/sign_up/data/models/sign_up_response_model.dart';
 import 'package:give_chain_app/features/profile/data/models/profile_response_model.dart';
 import 'package:give_chain_app/features/campaigns/data/models/campaign_list_response_model.dart';
+import 'package:give_chain_app/features/campaigns/data/models/campaign_response_model.dart';
+import 'package:give_chain_app/features/charities/data/models/charity_response_model.dart';
+import 'package:give_chain_app/features/home/data/models/home_response_model.dart';
 
 class ApiService {
   // create userSignUp method
@@ -60,10 +64,33 @@ class ApiService {
 
     final responseData = await Api().get(
       Url: 'campaigns?page=$page&pageSize=$pageSize',
+      token: null,
     );
     final CampaignListResponseModel campaignListResponseModel =
         CampaignListResponseModel.fromJson(responseData);
     log('Campaigns response data: $responseData');
+
+    return campaignListResponseModel;
+  }
+
+  Future<CampaignListResponseModel> getCampaignsByCharity({
+    required String charityId,
+    int page = 1,
+    int pageSize = 10,
+  }) async {
+    log(
+      'Fetching campaigns for charity=$charityId page=$page pageSize=$pageSize',
+    );
+
+    final responseData = await Api().get(
+      Url: 'charities/$charityId/campaigns?page=$page&pageSize=$pageSize',
+      token: null,
+    );
+
+    final CampaignListResponseModel campaignListResponseModel =
+        CampaignListResponseModel.fromJson(responseData);
+
+    log('Campaigns by charity response data: $responseData');
 
     return campaignListResponseModel;
   }
@@ -76,6 +103,7 @@ class ApiService {
 
     final responseData = await Api().get(
       Url: 'charities?page=$page&pageSize=$pageSize',
+      token: null,
     );
 
     log('Charities response data: $responseData');
@@ -91,10 +119,68 @@ class ApiService {
 
     final responseData = await Api().get(
       Url: 'cases?page=$page&pageSize=$pageSize',
+      token: null,
     );
 
     log('Charities response data: $responseData');
 
     return CasesListResponseModel.fromJson(responseData);
+  }
+
+  Future<CasesListResponseModel> getCasesByCharity({
+    required String charityId,
+    int page = 1,
+    int pageSize = 10,
+  }) async {
+    log('Fetching cases for charity=$charityId page=$page pageSize=$pageSize');
+
+    final responseData = await Api().get(
+      Url: 'charities/$charityId/cases?page=$page&pageSize=$pageSize',
+      token: null,
+    );
+
+    log('Cases by charity response data: $responseData');
+
+    return CasesListResponseModel.fromJson(responseData);
+  }
+
+  Future<HomeResponseModel> getHome() async {
+    log('Fetching home data');
+
+    final responseData = await Api().get(Url: 'home', token: null);
+
+    log('Home response data: $responseData');
+
+    return HomeResponseModel.fromJson(responseData);
+  }
+
+  Future<CaseResponseModel> getCaseById({required String id}) async {
+    log('Fetching case by id: $id');
+
+    final responseData = await Api().get(Url: 'cases/$id', token: null);
+
+    log('Case by id response data: $responseData');
+
+    return CaseResponseModel.fromJson(responseData as Map<String, dynamic>);
+  }
+
+  Future<CampaignResponseModel> getCampaignById({required String id}) async {
+    log('Fetching campaign by id: $id');
+
+    final responseData = await Api().get(Url: 'campaigns/$id', token: null);
+
+    log('Campaign by id response data: $responseData');
+
+    return CampaignResponseModel.fromJson(responseData as Map<String, dynamic>);
+  }
+
+  Future<CharityResponseModel> getCharityById({required String id}) async {
+    log('Fetching charity by id: $id');
+
+    final responseData = await Api().get(Url: 'charities/$id', token: null);
+
+    log('Charity by id response data: $responseData');
+
+    return CharityResponseModel.fromJson(responseData as Map<String, dynamic>);
   }
 }

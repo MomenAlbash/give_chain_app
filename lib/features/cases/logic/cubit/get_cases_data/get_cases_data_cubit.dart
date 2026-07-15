@@ -7,17 +7,15 @@ part 'get_cases_data_state.dart';
 
 class GetCasesDataCubit extends Cubit<GetCasesDataState> {
   GetCasesDataCubit(this._casesRepo) : super(GetCasesDataInitial());
+
   final CasesRepo _casesRepo;
+
   Future<void> fetchCasesData() async {
     emit(GetCasesDataLoading());
     final result = await _casesRepo.getCases();
     result.fold(
-      (failure) {
-        emit(GetCasesDataFailure(failure.errorMessage));
-      },
-      (casesListResponseModel) {
-        emit(GetCasesDataSuccess(casesListResponseModel));
-      },
+      (failure) => emit(GetCasesDataFailure(failure.errorMessage)),
+      (casesListResponse) => emit(GetCasesDataSuccess(casesListResponse)),
     );
   }
 }

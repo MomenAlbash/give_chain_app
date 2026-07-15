@@ -1,6 +1,9 @@
-part of 'get_cases_data_cubit.dart';
+import 'package:give_chain_app/features/cases/data/models/cases_list_response_model.dart';
 
-@immutable
+import 'package:give_chain_app/features/cases/data/models/cases_list_response_model.dart';
+
+
+
 sealed class GetCasesDataState {}
 
 final class GetCasesDataInitial extends GetCasesDataState {}

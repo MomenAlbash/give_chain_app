@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:give_chain_app/core/theming/colors.dart';
 import 'package:give_chain_app/core/theming/styles.dart';
 
 class ProfileAccountInfoSection extends StatelessWidget {

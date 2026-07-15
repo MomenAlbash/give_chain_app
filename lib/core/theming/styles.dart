@@ -15,10 +15,21 @@ class AppTextStyles {
     fontWeight: FontWeightHepler.regular,
     color: AppColorsManger.gray,
   );
+  
+  static TextStyle font16BlackBold = TextStyle(
+    fontSize: 16.sp,
+    fontWeight: FontWeightHepler.bold,
+    color: Colors.black,
+  );
   static TextStyle font30BlackBold = TextStyle(
     fontSize: 30.sp,
     fontWeight: FontWeightHepler.bold,
     color: Colors.black,
+  );
+  static TextStyle font10GrayRegular = TextStyle(
+    fontSize: 10.sp,
+    fontWeight: FontWeightHepler.regular,
+    color: AppColorsManger.gray,
   );
   static TextStyle font20BlackBold = TextStyle(
     fontSize: 20.sp,
@@ -30,6 +41,12 @@ class AppTextStyles {
     fontSize: 16.sp,
     fontWeight: FontWeightHepler.regular,
     color: Color(0xFF6B7280),
+  );
+  
+  static TextStyle font12BlackBold = TextStyle(
+    fontSize: 12.sp,
+    fontWeight: FontWeightHepler.bold,
+    color: Colors.black,
   );
   static TextStyle font16GreenMedium = TextStyle(
     fontSize: 16.sp,
@@ -49,6 +66,12 @@ class AppTextStyles {
   static TextStyle font18BlackMedium = TextStyle(
     fontSize: 18.sp,
     fontWeight: FontWeightHepler.medium,
+    color: Colors.black,
+  );
+  
+  static TextStyle font18BlackBold = TextStyle(
+    fontSize: 18.sp,
+    fontWeight: FontWeightHepler.bold,
     color: Colors.black,
   );
   static TextStyle font18BlackRegular = TextStyle(
